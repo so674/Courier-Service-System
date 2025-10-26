@@ -1,0 +1,566 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+/* For mobile devices (up to 600px wide) */
+@media only screen and (max-width: 600px) {
+  body {
+    background-color: #f0f0f0;
+  }
+
+  .container {
+    width: 100%;
+    padding: 10px;
+  }
+
+  h1 {
+    font-size: 20px;
+    text-align: center;
+  }
+}
+/* For tablets (601px to 900px) */
+@media only screen and (min-width: 601px) and (max-width: 900px) {
+  .container {
+    width: 90%;
+    margin: auto;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+}
+
+/* For laptops and desktops (above 900px) */
+@media only screen and (min-width: 901px) {
+  .container {
+    width: 80%;
+    margin: auto;
+  }
+
+  h1 {
+    font-size: 36px;
+  }
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Navigation */
+.navbar {
+    background: #007bff;
+    color: white;
+    padding: 1rem 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem; /* Your choice - can reduce to 1rem for tighter buttons */
+}
+
+.nav-menu a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px; /* Button padding */
+    background: rgba(70, 255, 227, 0.825); /* Your cyan-ish background */
+    border: 1px solid rgb(231, 15, 15); /* Your red border */
+    border-radius: 25px; /* Rounded for button shape */
+    transition: all 0.3s ease; /* Smooth transitions */
+    font-weight: 500; /* Slightly bold for button feel */
+}
+
+.nav-menu a:hover {
+    background: #ffd700; /* Gold background on hover (uncommented/fixed) */
+    color: #333; /* Dark text on hover (uncommented/fixed) */
+    transform: translateY(-2px); /* Fixed: Capital Y, slight lift effect */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Fixed: Proper rgba with alpha */
+}
+
+.nav-menu a.active { /* Optional: For active/current page styling */
+    background: #ffbf00;
+    color: #545252;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: white;
+    margin: 3px 0;
+    transition: 0.3s;
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(to right, #007bff, #0056b3);
+    color: white;
+    text-align: center;
+    padding: 150px 20px 100px;
+    margin-top: 70px; /* Account for fixed nav */
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: #ffd700; /* Your gold color */
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.cta-button {
+    background: #ffd700;
+    color: #333;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.cta-button:hover {
+    background: #ffed4e;
+}
+
+/* Services Section */
+.services {
+    padding: 80px 0;
+    background: #f8f9fa;
+}
+
+.services h2 {
+    text-align: center;
+    margin-bottom: 3rem;
+    font-size: 2.5rem;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.service-card {
+    background: white;
+    padding: 2rem;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+}
+
+.service-card i {
+    font-size: 3rem;
+    color: #007bff;
+    margin-bottom: 1rem;
+}
+
+.service-card h3 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+/* Track Section */
+.track {
+    padding: 80px 0;
+    background: white;
+}
+
+.track h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2.5rem;
+}
+
+.track-form {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    max-width: 500px;
+    margin: 0 auto 2rem;
+}
+
+.track-form input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.track-form button {
+    padding: 12px 24px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.track-result {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #28a745;
+}
+
+/* Modal for Auth */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background: white;
+    margin: 15% auto;
+    padding: 20px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+.tab {
+    display: inline-block;
+    padding: 10px 20px;
+    cursor: pointer;
+    border: 1px solid #ddd;
+    margin-right: -1px;
+    background: #f8f9fa;
+}
+
+.tab.active {
+    background: white;
+    border-bottom: none;
+}
+
+.auth-form {
+    margin-top: 20px;
+}
+
+.auth-form input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.auth-form button {
+    width: 100%;
+    padding: 12px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Contact Section */
+.contact {
+    padding: 80px 0;
+    background: #f8f9fa;
+}
+
+.contact h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2.5rem;
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.contact-form textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+.contact-form button {
+    width: 100%;
+    padding: 12px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Footer */
+footer {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 2rem 0;
+}
+
+footer a {
+    color: #ffd700;
+    text-decoration: none;
+}
+
+/* Custom Map Wrapper (Full Section Styling) */
+.map-wrapper {
+    background: linear-gradient(to bottom, #f8f9fa, #e9ecef); /* Subtle gradient background */
+    padding: 2rem 0;
+    border-top: 2px solid #ffd700; /* Gold top border for separation */
+    margin-top: 2rem;
+}
+
+/* Specific Map Container */
+.map-container {
+    margin-top: 3rem;
+    text-align: center;
+    max-width: 800px; /* Limit width for focus */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.map-container h3 {
+    margin-bottom: 0.5rem;
+    font-size: 2rem;
+    color: #007bff; /* Blue to match theme */
+    font-weight: bold;
+}
+
+.map-subtitle {
+    color: #666;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    font-style: italic;
+}
+
+/* Iframe Wrapper for Overlays */
+.map-iframe-wrapper {
+    position: relative; /* Allows absolute positioning for overlays */
+    border-radius: 15px; /* More rounded than default */
+    overflow: hidden; /* Clips overlay to rounded edges */
+    box-shadow: 0 8px 20px rgba(0, 123, 255, 0.3); /* Blue-themed shadow */
+    margin-bottom: 1rem;
+}
+
+/* Specific Iframe Styling */
+.custom-map-iframe {
+    width: 100% !important; /* Override any defaults */
+    height: 400px !important;
+    border: 3px solid #ffd700; /* Thick gold border for branding */
+    border-radius: 15px; /* Rounded corners */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth hover */
+    filter: brightness(1.05) contrast(1.1); /* Specific effect: Slightly brighter/vivid for courier energy */
+    /* Alternative Filters (Uncomment one at a time to test):
+    filter: grayscale(30%) brightness(0.9); /* Pro grayscale look
+    filter: sepia(20%) hue-rotate(200deg); /* Vintage/teal tint to match cyan nav */
+}
+
+/* Hover Effect on Iframe */
+.map-iframe-wrapper:hover .custom-map-iframe {
+    transform: scale(1.02); /* Slight zoom on hover */
+    box-shadow: 0 12px 30px rgba(0, 123, 255, 0.5); /* Enhanced blue glow */
+}
+
+/* Map Overlay (Positioned on Top of Iframe) */
+.map-overlay {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 215, 0, 0.9); /* Semi-transparent gold */
+    color: #333;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    z-index: 10; /* Above map */
+}
+
+.map-overlay i {
+    color: #007bff; /* Blue icon */
+    font-size: 1.2rem;
+}
+
+/* Custom CTA Button Below Map */
+.map-cta-button {
+    background: linear-gradient(to right, #007bff, #0056b3); /* Blue gradient like hero */
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px; /* Pill-shaped like nav buttons */
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+}
+
+.map-cta-button:hover {
+    background: linear-gradient(to right, #ffd700, #ffbf00); /* Gold on hover */
+    color: #333;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(255, 215, 0, 0.4);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .custom-map-iframe {
+        height: 300px !important; /* Smaller on mobile */
+        filter: brightness(1.0) contrast(1.0); /* Reduce effects on small screens */
+    }
+    
+    .map-overlay {
+        top: 10px;
+        right: 10px;
+        padding: 6px 10px;
+        font-size: 0.8rem;
+    }
+    
+    .map-wrapper {
+        padding: 1rem 0; /* Less padding on mobile */
+    }
+}
+.destination-selector {
+    margin: 1.5rem 0;
+    text-align: center;
+}
+
+.destination-selector select {
+    padding: 10px 15px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    margin-right: 10px;
+    font-size: 1rem;
+}
+
+.destination-selector button {
+    padding: 10px 20px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.destination-selector button:hover {
+    background: #0056b3;
+}
+/* ===== Auth inline messages & small animations ===== */
+.error-message {
+    color: #b94a48;
+    background: rgba(185, 74, 72, 0.05);
+    padding: 6px 8px;
+    margin-top: 6px;
+    margin-bottom: 6px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    display: none; /* shown only when error exists */
+}
+
+/* Feedback banner inside modal */
+.auth-feedback {
+    display: none;
+    padding: 10px 12px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+/* success style */
+.auth-feedback.success {
+    background: #dff0d8;
+    color: #3c763d;
+    display: block;
+}
+
+/* error style for the feedback (if needed) */
+.auth-feedback.error {
+    background: #f2dede;
+    color: #a94442;
+    display: block;
+}
+
+/* small modal open animation (optional) */
+.modal-content {
+    transform: translateY(0);
+    transition: transform 220ms ease, opacity 220ms;
+}
+
+/* when modal is shown you can add a class 'show' to animate - but we'll keep simple */
+.modal.show .modal-content {
+    transform: translateY(-6px);
+}
+
+/* smaller input spacing in modal */
+.modal-content input {
+    margin-bottom: 4px;
+}
+

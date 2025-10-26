@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="This is a website for Courier Service System">
+    <title> Courier Service System</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+ <!-- Header/Navigation -->
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-truck"></i> SwiftCourier
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#track">Track Package</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#login" id="login-link">Login/Register</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Fast, Reliable Courier Services</h1>
+            <p>Deliver your packages anywhere, anytime with SwiftCourier. Track in real-time and enjoy secure delivery.</p>
+            <button onclick="scrollToSection('track')" class="cta-button">Track Your Package</button>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2>Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-shipping-fast"></i>
+                    <h3>Express Delivery</h3>
+                    <p>Next-day delivery across the country.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-globe"></i>
+                    <h3>International Shipping</h3>
+                    <p>Global reach with customs handling.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-lock"></i>
+                    <h3>Secure Packaging</h3>
+                    <p>Insured and tamper-proof options.</p>
+                </div>
+            </div>      
+        </div>
+    </section>
+
+    <!-- Track Package Section -->
+    <section id="track" class="track">
+        <div class="container">
+            <h2>Track Your Package</h2>
+            <form id="track-form" class="track-form">
+                <input type="text" id="tracking-id" placeholder="Enter Tracking ID" required>
+                <button type="submit">Track</button>
+            </form>
+            <div id="track-result" class="track-result"></div>
+        </div>
+    </section>
+
+    <!-- Login/Register Modal -->
+ <!-- Login/Register Modal (replace/upgrade your existing modal) -->
+<div id="auth-modal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+
+    <!-- tabs -->
+    <div class="auth-tabs" style="margin-bottom:8px;">
+      <div id="login-tab" class="tab active">Login</div>
+      <div id="register-tab" class="tab">Register</div>
+    </div>
+
+    <!-- inline feedback area (hidden by default) -->
+    <div id="auth-feedback" class="auth-feedback" style="display:none;"></div>
+
+    <!-- LOGIN FORM -->
+    <form id="login-form" class="auth-form">
+      <input type="email" id="login-email" placeholder="Email" required>
+      <div class="error-message" id="login-email-error"></div>
+
+      <input type="password" id="login-password" placeholder="Password" required>
+      <div class="error-message" id="login-password-error"></div>
+
+      <button type="submit">Login</button>
+    </form>
+
+    <!-- REGISTER FORM -->
+    <form id="register-form" class="auth-form" style="display: none;">
+      <input type="text" id="register-name" placeholder="Full Name" required>
+      <div class="error-message" id="register-name-error"></div>
+
+      <input type="email" id="register-email" placeholder="Email" required>
+      <div class="error-message" id="register-email-error"></div>
+
+      <input type="password" id="register-password" placeholder="Password" required>
+      <div class="error-message" id="register-password-error"></div>
+
+      <button type="submit">Register</button>
+    </form>
+  </div>
+</div>
+
+
+    <!-- Contact Section -->
+   <!-- Contact Section with Custom Styled Map -->
+<section id="contact" class="contact">
+    <div class="container">
+        <h2>Contact Us</h2>
+        <form class="contact-form">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+        
+        <!-- Custom Map Container with Overlay -->
+        <div class="map-wrapper">
+            <div class="map-container">
+                <h3>Our HQ Location</h3>
+                <p class="map-subtitle">SwiftCourier Headquarters - Kolkata, India</p>
+                <div class="map-iframe-wrapper">
+                    <iframe 
+                        id="map-iframe"
+                        src="https://www.google.com/maps?q=22.559100427973338,88.48610469773122&hl=en&z=6&output=embed" 
+                        width="100%" 
+                        height="400" 
+                        class="custom-map-iframe"
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                    <!-- Overlay Example: Semi-transparent label on map -->
+                    <!-- <div class="map-overlay">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Click for Directions</span>
+                    </div> -->
+                <!-- </div>
+                <button onclick="openDirections()" class="map-cta-button">Get Directions</button>
+            </div> -->
+        </div>
+    </div>
+    <div class="destination-selector">
+    <h3>Choose Your Delivery Destination</h3>
+    <select id="destination">
+        <option value="">Select Destination</option>
+        <option value="Delhi">Delhi</option>
+        <option value="Mumbai">Mumbai</option>
+        <option value="Chennai">Chennai</option>
+        <option value="Bangalore">Bangalore</option>
+        <option value="Hyderabad">Hyderabad</option>
+    </select>
+    <button onclick="showRoute()">Show Route</button>
+</div>
+</section>
+<!-- Button 1: "Click for Directions" (Overlay on Map)
+        <button class="overlay-button" onclick="openDirections()">
+            Click for Directions
+        </button>
+    </div> -->
+    
+    <!-- Button 2: "Get Directions" (Below Map) -->
+    <!-- <button class="main-button" onclick="openDirections()">
+        Get Directions
+    </button> -->
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; sourinm81@gmail.com. All rights reserved. | <a href="#">Privacy Policy</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
